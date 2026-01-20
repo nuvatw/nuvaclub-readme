@@ -84,10 +84,10 @@ export default function TableOfContents({ content }: TableOfContentsProps) {
 
   return (
     <>
-      {/* Mobile toggle button */}
+      {/* Mobile toggle button - moved to left side */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed bottom-6 right-6 z-50 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-colors"
+        className="lg:hidden fixed bottom-6 left-6 z-40 bg-gray-800 dark:bg-gray-700 text-white p-4 rounded-full shadow-lg hover:bg-gray-700 dark:hover:bg-gray-600 transition-colors"
         aria-label="Toggle table of contents"
       >
         <svg

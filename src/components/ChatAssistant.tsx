@@ -81,7 +81,7 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
       {/* Chat toggle button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 bg-neutral-900 hover:bg-neutral-800 dark:bg-neutral-100 dark:hover:bg-neutral-200 text-white dark:text-neutral-900 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105 flex items-center justify-center"
         aria-label="Open chat assistant"
       >
         {isOpen ? (
@@ -119,13 +119,13 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
 
       {/* Chat window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-[400px] max-w-[calc(100vw-3rem)] h-[600px] max-h-[calc(100vh-8rem)] bg-white dark:bg-gray-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 flex flex-col overflow-hidden">
+        <div className="fixed bottom-24 right-6 z-50 w-100 max-w-[calc(100vw-3rem)] h-150 max-h-[calc(100vh-8rem)] bg-white dark:bg-[#171717] rounded-2xl shadow-2xl border border-neutral-200 dark:border-neutral-800 flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="flex items-center gap-3 px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-blue-500 to-purple-600">
-            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-900 dark:bg-neutral-100">
+            <div className="w-10 h-10 bg-white/20 dark:bg-neutral-900/10 rounded-full flex items-center justify-center">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 text-white"
+                className="h-6 w-6 text-white dark:text-neutral-900"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -139,12 +139,12 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
               </svg>
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-white">nuva 規則小幫手</h3>
-              <p className="text-xs text-white/80">我熟悉所有平台規則，有問題儘管問！</p>
+              <h3 className="font-semibold text-white dark:text-neutral-900">nuva 規則小幫手</h3>
+              <p className="text-xs text-white/80 dark:text-neutral-600">我熟悉所有平台規則，有問題儘管問！</p>
             </div>
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1 text-white/80 hover:text-white transition-colors"
+              className="p-1 text-white/80 hover:text-white dark:text-neutral-600 dark:hover:text-neutral-900 transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -167,10 +167,10 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
           <div className="flex-1 overflow-y-auto p-4 space-y-4">
             {messages.length === 0 && (
               <div className="text-center py-8">
-                <div className="w-16 h-16 mx-auto mb-4 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
+                <div className="w-16 h-16 mx-auto mb-4 bg-neutral-100 dark:bg-neutral-800 rounded-full flex items-center justify-center">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
-                    className="h-8 w-8 text-gray-400"
+                    className="h-8 w-8 text-neutral-500"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -183,17 +183,17 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
                     />
                   </svg>
                 </div>
-                <h4 className="font-medium text-gray-900 dark:text-white mb-2">
+                <h4 className="font-medium text-neutral-900 dark:text-white mb-2">
                   有什麼可以幫你的？
                 </h4>
-                <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
+                <p className="text-sm text-neutral-500 dark:text-neutral-400 mb-4">
                   我可以幫你解答關於 nuva 平台規則的任何問題
                 </p>
                 <div className="space-y-2">
                   {[
                     'Guest 跟 Bob 有什麼差別？',
-                    'vava 最多可以有幾個 nunu？',
-                    'Lv 多久會重置一次？',
+                    '法法 最多可以有幾個 努努？',
+                    '等級 多久會重置一次？',
                   ].map((suggestion) => (
                     <button
                       key={suggestion}
@@ -201,7 +201,7 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
                         setInput(suggestion);
                         inputRef.current?.focus();
                       }}
-                      className="block w-full text-left px-3 py-2 text-sm bg-gray-100 dark:bg-gray-800 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors text-gray-700 dark:text-gray-300"
+                      className="block w-full text-left px-3 py-2 text-sm bg-neutral-100 dark:bg-neutral-800 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-700 transition-colors text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-700"
                     >
                       {suggestion}
                     </button>
@@ -218,8 +218,8 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
                 <div
                   className={`max-w-[85%] px-4 py-2.5 rounded-2xl ${
                     message.role === 'user'
-                      ? 'bg-blue-500 text-white rounded-br-md'
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-bl-md'
+                      ? 'bg-neutral-900 dark:bg-neutral-200 text-white dark:text-neutral-900 rounded-br-md'
+                      : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-white rounded-bl-md'
                   }`}
                 >
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
@@ -229,11 +229,11 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-gray-100 dark:bg-gray-800 px-4 py-3 rounded-2xl rounded-bl-md">
+                <div className="bg-neutral-100 dark:bg-neutral-800 px-4 py-3 rounded-2xl rounded-bl-md">
                   <div className="flex gap-1">
-                    <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                    <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                    <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                    <span className="w-2 h-2 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
+                    <span className="w-2 h-2 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
+                    <span className="w-2 h-2 bg-neutral-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
                   </div>
                 </div>
               </div>
@@ -243,7 +243,7 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
           </div>
 
           {/* Input */}
-          <form onSubmit={handleSubmit} className="p-4 border-t border-gray-200 dark:border-gray-700">
+          <form onSubmit={handleSubmit} className="p-4 border-t border-neutral-200 dark:border-neutral-800">
             <div className="flex gap-2">
               <textarea
                 ref={inputRef}
@@ -252,13 +252,13 @@ export default function ChatAssistant({ content }: ChatAssistantProps) {
                 onKeyDown={handleKeyDown}
                 placeholder="輸入你的問題..."
                 rows={1}
-                className="flex-1 px-4 py-2.5 bg-gray-100 dark:bg-gray-800 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 dark:text-white placeholder-gray-400 text-sm"
+                className="flex-1 px-4 py-2.5 bg-neutral-100 dark:bg-neutral-800 rounded-xl resize-none focus:outline-none focus:ring-2 focus:ring-neutral-500 text-neutral-900 dark:text-white placeholder-neutral-400 text-sm border border-neutral-200 dark:border-neutral-700"
                 style={{ maxHeight: '120px' }}
               />
               <button
                 type="submit"
                 disabled={!input.trim() || isLoading}
-                className="px-4 py-2.5 bg-blue-500 text-white rounded-xl hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="px-4 py-2.5 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-xl hover:bg-neutral-800 dark:hover:bg-neutral-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
